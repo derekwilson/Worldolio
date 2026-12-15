@@ -178,14 +178,22 @@ namespace WorldolioMauiPOC.ViewModels.Settings
             //_logger.Debug(() => $"SettingsViewModel ItemDraggedOver {city.CityName} dragged {city.IsBeingDragged} over {city.IsBeingDraggedOver}");
         }
         [RelayCommand]
-        public void ItemDropped(CityViewModel city)
+        public async Task ItemDropped(CityViewModel city)
         {
             try
             {
                 var itemToMove = _itemBeingDragged;
                 var itemToInsertBefore = city;
                 if (itemToMove == null || itemToInsertBefore == null || itemToMove == itemToInsertBefore)
+                {
+                    _logger.Debug(() => $"SettingsViewModel ItemDropped: {city.CityName}, Nothing to move");
                     return;
+                }
+
+                _logger.Debug(() => $"SettingsViewModel ItemDropped {itemToMove.CityName} => {itemToInsertBefore.CityName}");
+                _userSettings.MoveCityIdBefore(itemToMove.City.Id, itemToInsertBefore.City.Id);
+                await InitAsync();
+
 
                 /*
                                 int insertAtIndex = UserList.IndexOf(itemToInsertBefore);
@@ -197,7 +205,6 @@ namespace WorldolioMauiPOC.ViewModels.Settings
                                     itemToInsertBefore.IsBeingDraggedOver = false;
                                 }
                 */
-                _logger.Debug(() => $"SettingsViewModel ItemDropped {itemToMove.CityName} => {itemToInsertBefore.CityName}");
             }
             catch (Exception ex)
             {

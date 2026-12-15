@@ -15,6 +15,7 @@ namespace WorldolioMauiPOC.AppSettings
         void AddCityId(long id);
         void RemoveCityId(long id);
         void MoveCityIdToTop(long id);
+        void MoveCityIdBefore(long id, long idBefore);
 
         double WindowWidth { get; set; }
         double WindowHeight { get; set;  }
@@ -200,6 +201,11 @@ namespace WorldolioMauiPOC.AppSettings
             {
                 _logger.Debug(() => $"UserSettings MoveCityIdToTop: {id}, not present - ignored");
             }
+        }
+
+        public void MoveCityIdBefore(long id, long idBefore)
+        {
+            _logger.Debug(() => $"UserSettings MoveCityIdBefore: {id}, {idBefore}");
         }
     }
 }

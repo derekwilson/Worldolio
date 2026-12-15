@@ -36,10 +36,16 @@ public partial class Settings : ContentPage
 
     private void DropGestureRecognizer_DragOver(object sender, DragEventArgs e)
     {
+#if WINDOWS
         _logger.Debug(() => $"Settings DropGestureRecognizer_DragOver == {sender.GetType().FullName} ");
         // DataPackageOperation.Move does not exist until .NET 11
         e.AcceptedOperation = DataPackageOperation.Copy;
-#if WINDOWS
+        if (e.PlatformArgs?.DragEventArgs is Microsoft.UI.Xaml.DragEventArgs winArgs)
+        {
+            // do not let the default fire or it will pevent the drop
+            // this will still allow the RelayCommand to fire
+            winArgs.Handled = true;
+        }
         var dragUI = e.PlatformArgs?.DragEventArgs?.DragUIOverride;
         if (dragUI != null)
         {
@@ -54,8 +60,10 @@ public partial class Settings : ContentPage
 
     private void DropGestureRecognizer_DragOver_Default(object sender, DragEventArgs e)
     {
+#if WINDOWS
         _logger.Debug(() => $"Settings DropGestureRecognizer_DragOver_Default == {sender.GetType().FullName} ");
         // DataPackageOperation.Move does not exist until .NET 11
         e.AcceptedOperation = DataPackageOperation.None;
+#endif
     }
 }
