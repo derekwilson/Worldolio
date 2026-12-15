@@ -19,5 +19,6 @@
         public const string IconSettings = "\ue8b8";
         public const string IconInfo = "\ue88e";
         public const string IconDelete = "\ue872";
+        public const string IconDragHandle = "\ue25d";
     }
 }

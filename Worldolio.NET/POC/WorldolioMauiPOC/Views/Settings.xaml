@@ -91,11 +91,22 @@
                             >
                             <Grid   
                                 Padding="5"
-                                ColumnDefinitions="*, Auto, Auto"  
+                                ColumnDefinitions="Auto, *, Auto, Auto"  
                                 RowDefinitions="Auto"
                                 >
 
+                                <Label 
+                                    Text="{x:Static utility:MaterialSymbolsIconFont.IconDragHandle}" 
+                                    FontFamily="{x:Static utility:MaterialSymbolsIconFont.FontName}" 
+                                    FontSize="20" 
+                                    TextColor="{AppThemeBinding Light={StaticResource OffBlack},
+                                            Dark={StaticResource White}}"
+                                    VerticalTextAlignment="Center" 
+                                    HorizontalTextAlignment="Center" 
+                                />
+
                                 <Label
+                                    Grid.Column="1"
                                     Style="{StaticResource Label.LittleGridItem}"
                                     >
                                     <Label.FormattedText>
@@ -108,7 +119,7 @@
                                 </Label>
 
                                 <partial:FontIconButton
-                                    Grid.Column="1"
+                                    Grid.Column="2"
                                     IsVisible="{Binding Source={x:Reference itemContainer}, Path=BindingContext.IsHome, Converter={toolkit:InvertedBoolConverter}}"
                                     FontName="{x:Static utility:MaterialSymbolsIconFont.FontName}"
                                     IconGlyph="{x:Static utility:MaterialSymbolsIconFont.IconArrowUp}"
@@ -119,7 +130,7 @@
                                 />
 
                                 <partial:FontIconButton
-                                    Grid.Column="2"
+                                    Grid.Column="3"
                                     Padding="15,0,0,0"
                                     FontName="{x:Static utility:MaterialSymbolsIconFont.FontName}"
                                     IconGlyph="{x:Static utility:MaterialSymbolsIconFont.IconDelete}"
