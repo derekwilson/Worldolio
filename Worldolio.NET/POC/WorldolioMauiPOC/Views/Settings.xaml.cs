@@ -33,4 +33,29 @@ public partial class Settings : ContentPage
         // on android the keyboard does not go away when the screen is closed
         SettingIdsEntry.HideKeyboardAsync(CancellationToken.None);
     }
+
+    private void DropGestureRecognizer_DragOver(object sender, DragEventArgs e)
+    {
+        _logger.Debug(() => $"Settings DropGestureRecognizer_DragOver == {sender.GetType().FullName} ");
+        // DataPackageOperation.Move does not exist until .NET 11
+        e.AcceptedOperation = DataPackageOperation.Copy;
+#if WINDOWS
+        var dragUI = e.PlatformArgs?.DragEventArgs?.DragUIOverride;
+        if (dragUI != null)
+        {
+            // Hide the "Copy" icon completely
+            dragUI.IsGlyphVisible = false;
+
+            dragUI.Caption = "Move here";
+            dragUI.IsCaptionVisible = true;
+        }
+#endif
+    }
+
+    private void DropGestureRecognizer_DragOver_Default(object sender, DragEventArgs e)
+    {
+        _logger.Debug(() => $"Settings DropGestureRecognizer_DragOver_Default == {sender.GetType().FullName} ");
+        // DataPackageOperation.Move does not exist until .NET 11
+        e.AcceptedOperation = DataPackageOperation.None;
+    }
 }

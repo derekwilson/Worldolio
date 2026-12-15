@@ -26,6 +26,7 @@ namespace WorldolioMauiPOC.ViewModels.Settings
         private IUserSettings _userSettings;
         private ISystemTimeProvider _systemTimeProvider;
         private ICityRepository _citiesRepository;
+        private CityViewModel _itemBeingDragged;
 
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged(string name) =>
@@ -150,6 +151,58 @@ namespace WorldolioMauiPOC.ViewModels.Settings
             _logger.Debug(() => $"SettingsViewModel MoveItemTopAsync {selectedCity.CityName}");
             _userSettings.MoveCityIdToTop(selectedCity.City.Id);
             await InitAsync();
+        }
+
+        [RelayCommand]
+        public void ItemDragged(CityViewModel city)
+        {
+            _logger.Debug(() => $"SettingsViewModel ItemDragged {city.CityName}");
+            city.IsBeingDragged = true;
+            _itemBeingDragged = city;
+        }
+        [RelayCommand]
+        public void ItemDragLeave(CityViewModel city)
+        {
+            _logger.Debug(() => $"SettingsViewModel ItemDragLeave {city.CityName}");
+            city.IsBeingDraggedOver = false;
+        }
+        [RelayCommand]
+        public void ItemDraggedOver(CityViewModel city)
+        {
+            _logger.Debug(() => $"SettingsViewModel ItemDraggedOver {city.CityName}");
+            if (city == _itemBeingDragged)
+            {
+                city.IsBeingDragged = false;
+            }
+            city.IsBeingDraggedOver = city != _itemBeingDragged;
+            //_logger.Debug(() => $"SettingsViewModel ItemDraggedOver {city.CityName} dragged {city.IsBeingDragged} over {city.IsBeingDraggedOver}");
+        }
+        [RelayCommand]
+        public void ItemDropped(CityViewModel city)
+        {
+            try
+            {
+                var itemToMove = _itemBeingDragged;
+                var itemToInsertBefore = city;
+                if (itemToMove == null || itemToInsertBefore == null || itemToMove == itemToInsertBefore)
+                    return;
+
+                /*
+                                int insertAtIndex = UserList.IndexOf(itemToInsertBefore);
+                                if (insertAtIndex >= 0 && insertAtIndex < UserList.Count)
+                                {
+                                    UserList.Remove(itemToMove);
+                                    UserList.Insert(insertAtIndex, itemToMove);
+                                    itemToMove.IsBeingDragged = false;
+                                    itemToInsertBefore.IsBeingDraggedOver = false;
+                                }
+                */
+                _logger.Debug(() => $"SettingsViewModel ItemDropped {itemToMove.CityName} => {itemToInsertBefore.CityName}");
+            }
+            catch (Exception ex)
+            {
+                _logger.LogException(() => $"SettingsViewModel ItemDropped Error", ex);
+            }
         }
 
     }

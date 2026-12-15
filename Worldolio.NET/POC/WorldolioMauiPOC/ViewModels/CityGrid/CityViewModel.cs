@@ -6,6 +6,36 @@ namespace WorldolioMauiPOC.ViewModels.CityGrid
 {
     public class CityViewModel : INotifyPropertyChanged
     {
+        private bool _isBeingDragged = false;
+        public bool IsBeingDragged
+        {
+            get => _isBeingDragged;
+            set
+            {
+                if (_isBeingDragged != value)
+                {
+                    _isBeingDragged = value;
+                    OnPropertyChanged("IsBeingDragged");
+                }
+            }
+        }
+
+        private bool _isBeingDraggedOver = false;
+        public bool IsBeingDraggedOver
+        {
+            get => _isBeingDraggedOver;
+            set
+            {
+                if (_isBeingDraggedOver != value)
+                {
+                    _isBeingDraggedOver = value;
+                    OnPropertyChanged("IsBeingDraggedOver");
+                }
+            }
+        }
+
+
+
         private Color _homeColourLightMode = Application.Current?.Resources.GetResource<Color>("PrimaryExtraLight", Colors.Red)
             ?? Colors.Red
             ;

@@ -128,6 +128,32 @@
                                     ClickCommand="{Binding Source={x:Reference citiesCollection}, Path=BindingContext.DeleteItemCommand}"
                                     ClickCommandParameter="{Binding Source={x:Reference itemContainer}, Path=BindingContext}"
                                 />
+                                
+
+                                <Grid.GestureRecognizers>
+                                    <DragGestureRecognizer
+                                        CanDrag="True"
+                                        DragStartingCommand="{Binding BindingContext.ItemDraggedCommand, Source={x:Reference thisPage}}"
+                                        DragStartingCommandParameter="{Binding}">
+                                    </DragGestureRecognizer>
+                                    <DropGestureRecognizer
+                                        AllowDrop="True"
+                                        DragLeaveCommand="{Binding BindingContext.ItemDragLeaveCommand, Source={x:Reference thisPage}}"
+                                        DragLeaveCommandParameter="{Binding}"
+                                        DragOver="DropGestureRecognizer_DragOver"
+                                        DragOverCommand="{Binding BindingContext.ItemDraggedOverCommand, Source={x:Reference thisPage}}"
+                                        DragOverCommandParameter="{Binding}"
+                                        DropCommand="{Binding BindingContext.ItemDroppedCommand, Source={x:Reference thisPage}}"
+                                        DropCommandParameter="{Binding}">
+                                    </DropGestureRecognizer>
+                                </Grid.GestureRecognizers>
+
+                                <Grid.Triggers>
+                                    <DataTrigger TargetType="Grid" Binding="{Binding IsBeingDraggedOver}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryDark}, Dark={StaticResource PrimaryDark}}"
+                                        />
+                                    </DataTrigger>
+                                </Grid.Triggers>
 
                             </Grid>
                         </Border>
@@ -136,6 +162,9 @@
             </CollectionView>
         </Grid>
 
-    </Grid>
+        <Grid.GestureRecognizers>
+            <DropGestureRecognizer DragOver="DropGestureRecognizer_DragOver_Default" />
+        </Grid.GestureRecognizers>
 
+    </Grid>
 </ContentPage>

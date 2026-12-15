@@ -1,6 +1,5 @@
 ﻿using System.Windows.Input;
 using Worldolio.Data.Logging;
-using WorldolioMauiPOC.ViewModels.About;
 
 namespace WorldolioMauiPOC.Utility
 {
