@@ -191,19 +191,15 @@ namespace WorldolioMauiPOC.ViewModels.Settings
                 }
 
                 _logger.Debug(() => $"SettingsViewModel ItemDropped {itemToMove.CityName} => {itemToInsertBefore.CityName}");
+
+                itemToMove.IsBeingDragged = false;
+                itemToInsertBefore.IsBeingDraggedOver = false;
+
                 _userSettings.MoveCityIdBefore(itemToMove.City.Id, itemToInsertBefore.City.Id);
                 await InitAsync();
 
 
                 /*
-                                int insertAtIndex = UserList.IndexOf(itemToInsertBefore);
-                                if (insertAtIndex >= 0 && insertAtIndex < UserList.Count)
-                                {
-                                    UserList.Remove(itemToMove);
-                                    UserList.Insert(insertAtIndex, itemToMove);
-                                    itemToMove.IsBeingDragged = false;
-                                    itemToInsertBefore.IsBeingDraggedOver = false;
-                                }
                 */
             }
             catch (Exception ex)

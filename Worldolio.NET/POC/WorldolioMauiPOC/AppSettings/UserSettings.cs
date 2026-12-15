@@ -205,7 +205,27 @@ namespace WorldolioMauiPOC.AppSettings
 
         public void MoveCityIdBefore(long id, long idBefore)
         {
-            _logger.Debug(() => $"UserSettings MoveCityIdBefore: {id}, {idBefore}");
+            _logger.Debug(() => $"UserSettings MoveCityIdBefore: {id}, {idBefore}, [{String.Join(',', _cities)}]");
+            if (_cities.Contains(id) && _cities.Contains(idBefore))
+            {
+                // remove all instances of the one we are moving
+                var list = _cities.Where(val => val != id).ToList();
+
+                int insertAtIndex = list.IndexOf(idBefore);
+                if (insertAtIndex >= 0 && insertAtIndex < list.Count)
+                {
+                    list.Insert(insertAtIndex, id);
+                }
+                _cities = list.ToArray();
+                _logger.Debug(() => $"UserSettings MoveCityIdBefore: {idBefore}, {insertAtIndex}, [{String.Join(',', _cities)}]");
+                _lastUpdateTime = _timeProvider.GetUtcNow();
+                _logger.Debug(() => $"UserSettings MoveCityIdBefore: last update {_lastUpdateTime}");
+                Preferences.Default.Set(CITY_IDS_KEY, String.Join(',', _cities));
+            }
+            else
+            {
+                _logger.Debug(() => $"UserSettings MoveCityIdBefore: {id}, {idBefore}, not present - ignored");
+            }
         }
     }
 }
