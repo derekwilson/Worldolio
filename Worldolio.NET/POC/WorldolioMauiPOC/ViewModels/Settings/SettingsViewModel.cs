@@ -169,7 +169,7 @@ namespace WorldolioMauiPOC.ViewModels.Settings
         [RelayCommand]
         public void ItemDraggedOver(CityViewModel city)
         {
-            _logger.Debug(() => $"SettingsViewModel ItemDraggedOver {city.CityName}");
+            //_logger.Debug(() => $"SettingsViewModel ItemDraggedOver {city.CityName}");
             if (city == _itemBeingDragged)
             {
                 city.IsBeingDragged = false;
@@ -197,10 +197,6 @@ namespace WorldolioMauiPOC.ViewModels.Settings
 
                 _userSettings.MoveCityIdBefore(itemToMove.City.Id, itemToInsertBefore.City.Id);
                 await InitAsync();
-
-
-                /*
-                */
             }
             catch (Exception ex)
             {

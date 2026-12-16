@@ -37,7 +37,7 @@ public partial class Settings : ContentPage
     private void DropGestureRecognizer_DragOver(object sender, DragEventArgs e)
     {
 #if WINDOWS
-        _logger.Debug(() => $"Settings DropGestureRecognizer_DragOver == {sender.GetType().FullName} ");
+//        _logger.Debug(() => $"Settings DropGestureRecognizer_DragOver == {sender.GetType().FullName} ");
         // DataPackageOperation.Move does not exist until .NET 11
         e.AcceptedOperation = DataPackageOperation.Copy;
         if (e.PlatformArgs?.DragEventArgs is Microsoft.UI.Xaml.DragEventArgs winArgs)
@@ -61,8 +61,7 @@ public partial class Settings : ContentPage
     private void DropGestureRecognizer_DragOver_Default(object sender, DragEventArgs e)
     {
 #if WINDOWS
-        _logger.Debug(() => $"Settings DropGestureRecognizer_DragOver_Default == {sender.GetType().FullName} ");
-        // DataPackageOperation.Move does not exist until .NET 11
+        //_logger.Debug(() => $"Settings DropGestureRecognizer_DragOver_Default == {sender.GetType().FullName} ");
         e.AcceptedOperation = DataPackageOperation.None;
 #endif
     }

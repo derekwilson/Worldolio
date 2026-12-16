@@ -79,6 +79,7 @@ Done
 1. get dark theme to work
 1. custom selection lists
 1. implement mechanism to update the DB - or read from an in memory db
+1. implement drag and drop to reorder cities on settings page
 
 Todo
 
