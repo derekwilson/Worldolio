@@ -26,7 +26,7 @@ namespace WorldolioMauiPOC.ViewModels.Settings
         private IUserSettings _userSettings;
         private ISystemTimeProvider _systemTimeProvider;
         private ICityRepository _citiesRepository;
-        private CityViewModel _itemBeingDragged;
+        private CityViewModel? _itemBeingDragged = null;
 
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged(string name) =>
@@ -51,11 +51,11 @@ namespace WorldolioMauiPOC.ViewModels.Settings
                 CurrentSettingsCityIds = String.Join(',', _userSettings.DefaultCities);
                 OnPropertyChanged(nameof(CurrentSettingsCityIds));
             });
-            UpdateIds = new Command(() =>
+            UpdateIds = new Command(async () =>
             {
                 _logger.Debug(() => $"UpdateIds {CurrentSettingsCityIds}");
                 _userSettings.SetCityIdsFromString(CurrentSettingsCityIds, true);
-                InitAsync();
+                await InitAsync();
             });
         }
 
@@ -194,6 +194,7 @@ namespace WorldolioMauiPOC.ViewModels.Settings
 
                 itemToMove.IsBeingDragged = false;
                 itemToInsertBefore.IsBeingDraggedOver = false;
+                _itemBeingDragged = null;
 
                 _userSettings.MoveCityIdBefore(itemToMove.City.Id, itemToInsertBefore.City.Id);
                 await InitAsync();
