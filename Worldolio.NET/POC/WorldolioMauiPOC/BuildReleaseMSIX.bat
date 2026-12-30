@@ -11,7 +11,6 @@ rem but this is better
 rem FOR /d %%d in (bin\Release\net10.0-windows10.0.19041.0\win-x64\AppPackages\Worldolio*) DO (
 rem    copy %%d\Worldolio*.MSIX ..\..\..\Support\CurrentBuild\Windows
 rem )
-D:\Data\Code\Worldolio\Worldolio.NET\POC\WorldolioMauiPOC\bin\x64\Release\net10.0-windows10.0.19041.0\win-x64\WorldolioMauiPOC_0.0.62.3_x64.msix
 copy bin\Release\net10.0-windows10.0.19041.0\win-x64\*_x64.msix ..\..\..\Support\CurrentBuild\Windows
 set MSBUILDENABLEALLPROPERTYFUNCTIONS=0
 pause
