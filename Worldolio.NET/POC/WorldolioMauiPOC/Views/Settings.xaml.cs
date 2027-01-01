@@ -62,6 +62,7 @@ public partial class Settings : ContentPage
     {
 #if WINDOWS
         //_logger.Debug(() => $"Settings DropGestureRecognizer_DragOver_Default == {sender.GetType().FullName} ");
+        // by default show that dropping is not allowed, each individual target will show it is allowed in DropGestureRecognizer_DragOver
         e.AcceptedOperation = DataPackageOperation.None;
 #endif
     }

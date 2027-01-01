@@ -1,18 +1,20 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:WorldolioMauiPOC.ViewModels"
              xmlns:utility="clr-namespace:WorldolioMauiPOC.Utility"
              xmlns:partial="clr-namespace:WorldolioMauiPOC.Views.Partial"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="WorldolioMauiPOC.Views.Plan"
+             x:DataType="viewmodels:Plan.PlanViewModel"
              x:Name="thisPage"
              Title="Time Planner">
 
     <ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior EventName="Appearing" 
-                                        Command="{Binding InitCommand}" 
-                                        BindingContext="{Binding Source={x:Reference thisPage}, Path=BindingContext}"
-                                        />
+        <toolkit:EventToCommandBehavior
+            EventName="Appearing"
+            BindingContext="{Binding Source={x:Reference thisPage}, Path=BindingContext, x:DataType=ContentPage}"
+            Command="{Binding InitCommand}" />
     </ContentPage.Behaviors>
 
     <Grid 
@@ -51,7 +53,7 @@
                 IconGlyph="{x:Static utility:MaterialSymbolsIconFont.IconArrowBack}"
                 IconGlyphSize="30"
                 BorderSize="40"
-                ClickCommand="{Binding BindingContext.LeftClickedCommand, Source={Reference thisPage}}"
+                ClickCommand="{Binding LeftClickedCommand, x:DataType=viewmodels:Plan.PlanViewModel}"
             />
 
             <Slider
@@ -72,7 +74,7 @@
                 IconGlyph="{x:Static utility:MaterialSymbolsIconFont.IconArrowForward}"
                 IconGlyphSize="30"
                 BorderSize="40"
-                ClickCommand="{Binding BindingContext.RightClickedCommand, Source={Reference thisPage}}"
+                ClickCommand="{Binding RightClickedCommand, x:DataType=viewmodels:Plan.PlanViewModel}"
             />
         </Grid>
 
@@ -92,7 +94,7 @@
                 </CollectionView.ItemsLayout>
 
                 <CollectionView.ItemTemplate>
-                    <DataTemplate>
+                    <DataTemplate x:DataType="viewmodels:CityGrid.CityViewModel">
                         <Border 
                             Style="{StaticResource Border.DataTemplate}"
                             >

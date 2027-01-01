@@ -1,17 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:WorldolioMauiPOC.ViewModels"
              xmlns:utility="clr-namespace:WorldolioMauiPOC.Utility"
-             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:partial="clr-namespace:WorldolioMauiPOC.Views.Partial"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="WorldolioMauiPOC.Views.Settings"
+             x:DataType="viewmodels:Settings.SettingsViewModel"
              x:Name="thisPage"
              Title="Settings">
     <ContentPage.Behaviors>
-        <toolkit:EventToCommandBehavior EventName="Appearing" 
-                                        Command="{Binding InitCommand}" 
-                                        BindingContext="{Binding Source={x:Reference thisPage}, Path=BindingContext}"
-                                        />
+        <toolkit:EventToCommandBehavior
+            EventName="Appearing"
+            BindingContext="{Binding Source={x:Reference thisPage}, Path=BindingContext, x:DataType=ContentPage}"
+            Command="{Binding InitCommand}" />
     </ContentPage.Behaviors>
 
     <Shell.BackButtonBehavior>
@@ -84,7 +86,7 @@
                 </CollectionView.ItemsLayout>
 
                 <CollectionView.ItemTemplate>
-                    <DataTemplate>
+                    <DataTemplate x:DataType="viewmodels:CityGrid.CityViewModel">
                         <Border 
                             x:Name="itemContainer"
                             Style="{StaticResource Border.DataTemplate}"
@@ -120,13 +122,13 @@
 
                                 <partial:FontIconButton
                                     Grid.Column="2"
-                                    IsVisible="{Binding Source={x:Reference itemContainer}, Path=BindingContext.IsHome, Converter={toolkit:InvertedBoolConverter}}"
+                                    IsVisible="{Binding IsHome, Converter={toolkit:InvertedBoolConverter}}"
                                     FontName="{x:Static utility:MaterialSymbolsIconFont.FontName}"
                                     IconGlyph="{x:Static utility:MaterialSymbolsIconFont.IconArrowUp}"
                                     IconGlyphSize="20"
                                     BorderSize="25"
-                                    ClickCommand="{Binding Source={x:Reference citiesCollection}, Path=BindingContext.MoveItemTopCommand}"
-                                    ClickCommandParameter="{Binding Source={x:Reference itemContainer}, Path=BindingContext}"
+                                    ClickCommand="{Binding MoveItemTopCommand, Source={RelativeSource AncestorType={x:Type viewmodels:Settings.SettingsViewModel}}, x:DataType=viewmodels:Settings.SettingsViewModel}"
+                                    ClickCommandParameter="{Binding .}"
                                 />
 
                                 <partial:FontIconButton
@@ -136,26 +138,26 @@
                                     IconGlyph="{x:Static utility:MaterialSymbolsIconFont.IconDelete}"
                                     IconGlyphSize="20"
                                     BorderSize="25"
-                                    ClickCommand="{Binding Source={x:Reference citiesCollection}, Path=BindingContext.DeleteItemCommand}"
-                                    ClickCommandParameter="{Binding Source={x:Reference itemContainer}, Path=BindingContext}"
+                                    ClickCommand="{Binding DeleteItemCommand, Source={RelativeSource AncestorType={x:Type viewmodels:Settings.SettingsViewModel}}, x:DataType=viewmodels:Settings.SettingsViewModel}"
+                                    ClickCommandParameter="{Binding .}"
                                 />
-                                
+
 
                                 <Grid.GestureRecognizers>
                                     <DragGestureRecognizer
                                         CanDrag="True"
-                                        DragStartingCommand="{Binding BindingContext.ItemDraggedCommand, Source={x:Reference thisPage}}"
-                                        DragStartingCommandParameter="{Binding}">
+                                        DragStartingCommand="{Binding ItemDraggedCommand, Source={RelativeSource AncestorType={x:Type viewmodels:Settings.SettingsViewModel}}, x:DataType=viewmodels:Settings.SettingsViewModel}"
+                                        DragStartingCommandParameter="{Binding .}">
                                     </DragGestureRecognizer>
                                     <DropGestureRecognizer
                                         AllowDrop="True"
-                                        DragLeaveCommand="{Binding BindingContext.ItemDragLeaveCommand, Source={x:Reference thisPage}}"
-                                        DragLeaveCommandParameter="{Binding}"
+                                        DragLeaveCommand="{Binding ItemDragLeaveCommand, Source={RelativeSource AncestorType={x:Type viewmodels:Settings.SettingsViewModel}}, x:DataType=viewmodels:Settings.SettingsViewModel}"
+                                        DragLeaveCommandParameter="{Binding .}"
                                         DragOver="DropGestureRecognizer_DragOver"
-                                        DragOverCommand="{Binding BindingContext.ItemDraggedOverCommand, Source={x:Reference thisPage}}"
-                                        DragOverCommandParameter="{Binding}"
-                                        DropCommand="{Binding BindingContext.ItemDroppedCommand, Source={x:Reference thisPage}}"
-                                        DropCommandParameter="{Binding}">
+                                        DragOverCommand="{Binding ItemDraggedOverCommand, Source={RelativeSource AncestorType={x:Type viewmodels:Settings.SettingsViewModel}}, x:DataType=viewmodels:Settings.SettingsViewModel}"
+                                        DragOverCommandParameter="{Binding .}"
+                                        DropCommand="{Binding ItemDroppedCommand, Source={RelativeSource AncestorType={x:Type viewmodels:Settings.SettingsViewModel}}, x:DataType=viewmodels:Settings.SettingsViewModel}"
+                                        DropCommandParameter="{Binding .}">
                                     </DropGestureRecognizer>
                                 </Grid.GestureRecognizers>
 

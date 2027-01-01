@@ -1,5 +1,4 @@
 using Worldolio.Data.Logging;
-using Worldolio.Data.Utility;
 using WorldolioMauiPOC.Utility;
 using WorldolioMauiPOC.ViewModels.CityGrid;
 

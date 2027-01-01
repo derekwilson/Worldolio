@@ -7,6 +7,7 @@ using Worldolio.Data.Model;
 using Worldolio.Data.Repository;
 using Worldolio.Data.Utility;
 using WorldolioMauiPOC.AppSettings;
+using WorldolioMauiPOC.Utility;
 using WorldolioMauiPOC.ViewModels.CityGrid;
 
 namespace WorldolioMauiPOC.ViewModels.Settings
@@ -19,6 +20,7 @@ namespace WorldolioMauiPOC.ViewModels.Settings
         public bool IsBusy { get; set; } = false;
 
 
+        public ICommand NavigateBack { get; }
         public ICommand ResetIds { get; }
         public ICommand UpdateIds { get; }
 
@@ -26,6 +28,9 @@ namespace WorldolioMauiPOC.ViewModels.Settings
         private IUserSettings _userSettings;
         private ISystemTimeProvider _systemTimeProvider;
         private ICityRepository _citiesRepository;
+        private INavigationHelper _navigationHelper;
+
+
         private CityViewModel? _itemBeingDragged = null;
 
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -36,7 +41,8 @@ namespace WorldolioMauiPOC.ViewModels.Settings
             ILogger logger,
             IUserSettings userSettings,
             ISystemTimeProvider systemTimeProvider,
-            ICityRepository citiesRepository)
+            ICityRepository citiesRepository,
+            INavigationHelper navigationHelper)
         {
             logger.Debug(() => $"SettingsViewModel init");
 
@@ -44,7 +50,9 @@ namespace WorldolioMauiPOC.ViewModels.Settings
             _userSettings = userSettings;
             _systemTimeProvider = systemTimeProvider;
             _citiesRepository = citiesRepository;
+            _navigationHelper = navigationHelper;
 
+            NavigateBack = new Command(async () => await _navigationHelper.ExecuteModalNavigationBackWithDebounceAsync());
             ResetIds = new Command(() =>
             {
                 _logger.Debug(() => $"ResetIds");
