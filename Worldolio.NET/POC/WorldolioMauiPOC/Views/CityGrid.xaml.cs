@@ -6,6 +6,9 @@ namespace WorldolioMauiPOC.Views;
 
 public partial class CityGrid : ContentPage
 {
+    // needed for the TouchBehavior binding to work
+    public CityGridViewModel ViewModel => (CityGridViewModel) BindingContext;
+
     private CityGridViewModel _viewModel;
     private ILogger _logger;
     private IDispatcherTimer _timer;

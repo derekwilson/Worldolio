@@ -336,6 +336,17 @@ release build warnings
     D:\Data\Code\Worldolio\Worldolio.NET\POC\WorldolioMauiPOC\Views\About.xaml(27,22): XamlC warning XC0022: Binding could be compiled to improve runtime performance if x:DataType is specified. See https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings for more information.
 
 
+    D:\Data\Code\Worldolio\Worldolio.NET\POC\WorldolioMauiPOC\Views\CityGrid.xaml(75,37): XamlC warning XC0023: Binding could be compiled to improve runtime performance if x:DataType is not explicitly null. See https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings for more information.
+    D:\Data\Code\Worldolio\Worldolio.NET\POC\WorldolioMauiPOC\Views\CityGrid.xaml(76,37): XamlC warning XC0023: Binding could be compiled to improve runtime performance if x:DataType is not explicitly null. See https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings for more information.
+    WINAPPSDKGENERATEPROJECTPRIFILE : warning PRI263: 0xdef01051 - No default or neutral resource given for 'Files/Microsoft.Maui.Controls.resources.dll'. The application may throw an exception for certain user configurations when retrieving the resources.
+  WorldolioMauiPOC net10.0-windows10.0.19041.0 win-x64 succeeded with 4 warning(s) (102.0s) → AppPackages\WorldolioMauiPOC_0.0.73.3_Test\WorldolioMauiPOC_0.0.73.3_x64.msix
+    D:\Data\Code\Worldolio\Worldolio.NET\POC\WorldolioMauiPOC\Views\CityGrid.xaml(75,37): XamlC warning XC0023: Binding could be compiled to improve runtime performance if x:DataType is not explicitly null. See https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings for more information.
+    D:\Data\Code\Worldolio\Worldolio.NET\POC\WorldolioMauiPOC\Views\CityGrid.xaml(76,37): XamlC warning XC0023: Binding could be compiled to improve runtime performance if x:DataType is not explicitly null. See https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings for more information.
+    WINAPPSDKGENERATEPROJECTPRIFILE : warning PRI263: 0xdef01051 - No default or neutral resource given for 'Files/Microsoft.Maui.Controls.resources.dll'. The application may throw an exception for certain user configurations when retrieving the resources.
+    D:\Nuget\microsoft.windows.sdk.buildtools.msix\1.7.20250829.1\build\Microsoft.Windows.SDK.BuildTools.MSIX.Packaging.targets(3015,5): warning Path to `mspdbcmf.exe` could not be found. A symbols package will not be generated. Review https://aka.ms/windowsappsdkdocs and ensure that all prerequisites for Windows App SDK development have been installed.
+
+
+
 
 Sentry
 
